@@ -200,27 +200,22 @@ function buildKakaoMapUrl(item) {
 function buildNaverMapUrl(item) {
   return `https://map.naver.com/p/search/${encodeURIComponent(item.title)}`;
 }
-
-async function requestTourApi(endpoint, extraParams = {}) {
-  const key = (state.serviceKey || "").trim();
-  if (!key) {
-    els.apiKeyPanel.hidden = false;
-    throw new Error(
-      "TourAPI 인증키가 설정되지 않았습니다. 상단 'API 키 설정'에 Decoding 키를 입력하거나 app.js의 DEFAULT_SERVICE_KEY를 채워주세요."
-    );
-  }
-
-  const params = new URLSearchParams({
-    serviceKey: key,
-    MobileOS: "ETC",
-    MobileApp: "TourRouletteApp",
-    _type: "json",
-    ...extraParams,
-  });
-
-  const url = `${API_BASE_URL}/${endpoint}?${params.toString()}`;
+const url = `${API_BASE_URL}/${endpoint}?${params.toString()}`;
   const response = await fetch(url);
   const text = await response.text();
+
+  // HTTP 오류와 함께 XML 에러 메시지가 내려오는 경우 원인을 먼저 추출
+  if (text.trim().startsWith("<")) {
+    const parser = new DOMParser();
+    const xmlDoc = parser.parseFromString(text, "application/xml");
+    const authMsg =
+      xmlDoc.querySelector("returnAuthMsg")?.textContent ||
+      xmlDoc.querySelector("errMsg")?.textContent ||
+      `API 인증 또는 요청 파라미터 오류 (HTTP ${response.status})`;
+    throw new Error(
+      `TourAPI 오류: ${authMsg} (Encoding 키 대신 일반 인증키(Decoding)를 사용했는지 확인하세요.)`
+    );
+  }
 
   if (!response.ok) {
     throw new Error(`API 서버 오류 (HTTP ${response.status})`);
@@ -366,6 +361,10 @@ function saveMemoForPlace(item, memoText) {
   const id = item.contentid;
   const trimmed = memoText.trim();
 
+  if (!trimmed && !state.savedPlaces[id]) {
+    return false;
+  }
+
   if (!state.savedPlaces[id]) {
     state.savedPlaces[id] = {
       ...item,
@@ -381,8 +380,8 @@ function saveMemoForPlace(item, memoText) {
   persistSavedPlaces();
   renderAll();
   syncWinnerAndModalUI();
+  return true;
 }
-
 /* =========================================================
    랜덤 룰렛 추천 로직
    ========================================================= */
