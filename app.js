@@ -438,8 +438,22 @@ function getRouletteCandidates() {
 }
 
 function updateRoulettePoolBadge() {
-  const count = getRouletteCandidates().length;
-  els.roulettePoolCount.textContent = `후보 ${count}곳`;
+  const mode = getSelectedRouletteMode();
+  if (mode === "saved") {
+    const excludeVisited = els.excludeVisitedCheckbox.checked;
+    const savedList = Object.values(state.savedPlaces);
+    const count = excludeVisited
+      ? savedList.filter((item) => !isVisited(item.contentid)).length
+      : savedList.length;
+    els.roulettePoolCount.textContent = `후보 ${count}곳`;
+    return;
+  }
+
+  // 검색 결과 모드: 전체 건수 표시
+  els.roulettePoolCount.textContent =
+    state.totalCount > 0
+      ? `전체 ${state.totalCount.toLocaleString("ko-KR")}곳`
+      : "후보 0곳";
 }
 
 function spinRoulette() {
