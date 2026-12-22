@@ -4,13 +4,39 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>어디갈까? — TourAPI 랜덤 룰렛 & 방문 기록장</title>
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%8C%3C/text%3E%3C/svg%3E"
+  />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
+  <!-- 페이지 전체 스크롤 뒤에 깔리는 은은한 여행 분위기 배경 -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-cloud ambient-cloud-1"></div>
+    <div class="ambient-cloud ambient-cloud-2"></div>
+    <div class="ambient-horizon"></div>
+  </div>
+
+  <!-- 상단 유리 질감 헤더 -->
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand">
-        <span class="brand-badge" aria-hidden="true">🇰🇷</span>
+        <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
+            <circle cx="20" cy="20" r="19" fill="url(#brandGrad)" />
+            <circle cx="20" cy="20" r="13" stroke="rgba(255,255,255,0.65)" stroke-width="1.5" stroke-dasharray="3 2.5" />
+            <path d="M26 14L17 17L14 26L23 23L26 14Z" fill="#FFFDF7" />
+            <path d="M26 14L17 17L20 20L26 14Z" fill="#F26430" />
+            <circle cx="20" cy="20" r="1.8" fill="#0E7C86" />
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0E7C86" />
+                <stop offset="1" stop-color="#14B8A6" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
         <div>
           <h1 class="brand-title">어디갈까? 국내여행 룰렛</h1>
           <p class="brand-subtitle">한국관광공사 TourAPI 기반 탐색 · 랜덤 추천 · 방문 완료 기록</p>
@@ -51,6 +77,231 @@
       </div>
     </section>
   </header>
+
+  <!-- 해안 여행 풍경 히어로: 하늘 · 태양/달 · 별 · 비행기 · 구름 · 산 · 등대 · 바다 · 돛단배 · 투어버스 · 캠핑카 -->
+  <section class="scenic-hero" aria-hidden="true">
+    <!-- 밤하늘 별 (다크모드 전용) -->
+    <div class="scene-stars">
+      <span class="star s1"></span>
+      <span class="star s2"></span>
+      <span class="star s3"></span>
+      <span class="star s4"></span>
+      <span class="star s5"></span>
+      <span class="star s6"></span>
+      <span class="star s7"></span>
+      <span class="star s8"></span>
+      <span class="star s9"></span>
+      <span class="star s10"></span>
+    </div>
+
+    <!-- 태양 (라이트모드) / 초승달 (다크모드) -->
+    <div class="celestial">
+      <div class="sun-orb"></div>
+      <div class="moon-orb"></div>
+    </div>
+
+    <!-- 하늘을 지나가는 비행기 + 점선 비행운 -->
+    <div class="plane-track">
+      <svg class="plane-svg" viewBox="0 0 150 30" width="150" height="30" fill="none">
+        <line x1="0" y1="16" x2="108" y2="16" stroke="currentColor" stroke-width="2" stroke-dasharray="5 6" opacity="0.55" />
+        <path d="M111 16L121 13L138 13C141 13 144 14.3 144 15.8C144 17.3 141 18.5 138 18.5L120 18.5L111 16Z" fill="currentColor" />
+        <path d="M123 14L117 6L122 6L131 14H123Z" fill="currentColor" opacity="0.9" />
+        <path d="M123 18L118 24L122.5 24L130 18H123Z" fill="currentColor" opacity="0.9" />
+        <path d="M113 15L109 10L112.5 10L117 15H113Z" fill="#F26430" />
+      </svg>
+    </div>
+
+    <!-- 구름들 -->
+    <div class="cloud cloud-1">
+      <svg viewBox="0 0 120 48" width="120" height="48">
+        <path d="M22 40h76a16 16 0 0 0 2-32 22 22 0 0 0-42-5A18 18 0 0 0 22 14a13 13 0 0 0 0 26z" fill="currentColor" />
+      </svg>
+    </div>
+    <div class="cloud cloud-2">
+      <svg viewBox="0 0 96 38" width="96" height="38">
+        <path d="M18 32h60a13 13 0 0 0 2-26 17 17 0 0 0-34-4A14 14 0 0 0 18 11a10.5 10.5 0 0 0 0 21z" fill="currentColor" />
+      </svg>
+    </div>
+    <div class="cloud cloud-3">
+      <svg viewBox="0 0 140 52" width="140" height="52">
+        <path d="M24 44h92a17 17 0 0 0 1-34 25 25 0 0 0-49-6 19 19 0 0 0-39 10 15 15 0 0 0-5 30z" fill="currentColor" />
+      </svg>
+    </div>
+
+    <!-- 갈매기 -->
+    <svg class="bird bird-1" viewBox="0 0 36 16" width="28" height="12" fill="none">
+      <path d="M2 12C8 3 14 4 18 11C22 4 28 3 34 12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+    </svg>
+    <svg class="bird bird-2" viewBox="0 0 36 16" width="22" height="10" fill="none">
+      <path d="M2 12C8 3 14 4 18 11C22 4 28 3 34 12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+    </svg>
+
+    <!-- 히어로 감성 카피 -->
+    <div class="container hero-copy-wrap">
+      <div class="hero-copy">
+        <span class="hero-pill">🚌 전국 해안·명소 랜덤 드라이브</span>
+        <p class="hero-heading">산 넘고 바다 따라, 오늘 어디갈까?</p>
+        <p class="hero-sub">가고 싶은 곳을 담고 룰렛으로 뽑아 나만의 여행 기록장을 채워보세요</p>
+      </div>
+    </div>
+
+    <!-- 원경·중경·근경 산맥 (좌측 텍스트 아래는 낮게, 우측 능선은 웅장하게) -->
+    <svg class="mountains mountains-far" viewBox="0 0 1440 160" preserveAspectRatio="none">
+      <path d="M0 160V108L120 76L250 104L390 78L520 102L690 42L830 88L980 28L1130 86L1275 44L1440 74V160Z" fill="currentColor" />
+    </svg>
+    <svg class="mountains mountains-mid" viewBox="0 0 1440 140" preserveAspectRatio="none">
+      <path d="M0 140V92C110 74 200 84 320 96C440 108 560 76 680 80C810 84 910 106 1040 68C1150 36 1245 34 1345 64C1395 79 1420 74 1440 70V140Z" fill="currentColor" />
+    </svg>
+    <svg class="mountains mountains-near" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0 120V60C120 28 245 48 360 88C430 112 520 116 620 114H980C1070 112 1150 96 1235 66C1315 38 1385 30 1440 46V120Z" fill="currentColor" />
+    </svg>
+
+    <!-- 좌측 언덕 소나무 (가로 비율 고정) -->
+    <div class="trees-left">
+      <svg viewBox="0 0 140 84" width="140" height="84">
+        <rect x="29" y="58" width="6" height="22" rx="2" fill="#5D4037" />
+        <polygon points="32,8 12,42 52,42" fill="#0F766E" />
+        <polygon points="32,26 8,62 56,62" fill="#0D9488" />
+        <rect x="65" y="64" width="5" height="16" rx="1.5" fill="#5D4037" />
+        <polygon points="67.5,24 51,50 84,50" fill="#115E59" />
+        <polygon points="67.5,38 48,66 87,66" fill="#0F766E" />
+        <rect x="99" y="69" width="4" height="12" rx="1.5" fill="#5D4037" />
+        <polygon points="101,39 88,60 114,60" fill="#14B8A6" />
+        <polygon points="101,49 85,71 117,71" fill="#0D9488" />
+      </svg>
+    </div>
+
+    <!-- 우측 언덕 등대 & 소나무 (가로 비율 고정) -->
+    <div class="cliff-right">
+      <svg class="lighthouse-svg" viewBox="0 0 140 100" width="140" height="100">
+        <polygon class="lighthouse-beam" points="84,26 0,8 0,44" fill="url(#beamGrad)" />
+        <rect x="33" y="75" width="5" height="15" rx="1.5" fill="#5D4037" />
+        <polygon points="35.5,42 21,66 50,66" fill="#0F766E" />
+        <polygon points="35.5,54 18,78 53,78" fill="#0D9488" />
+        <polygon points="78,34 94,34 100,92 72,92" fill="#FFFDF7" />
+        <polygon points="76.2,48 95.8,48 97.3,62 74.7,62" fill="#EF4444" />
+        <polygon points="73.5,74 98.5,74 99.6,86 72.4,86" fill="#EF4444" />
+        <rect x="75" y="29" width="22" height="6" rx="1.5" fill="#334155" />
+        <rect x="79" y="19" width="14" height="10" rx="1" fill="#FDE047" />
+        <path d="M77 19L86 9L95 19H77Z" fill="#DC2626" />
+        <circle cx="86" cy="8" r="2.2" fill="#DC2626" />
+        <defs>
+          <linearGradient id="beamGrad" x1="84" y1="26" x2="0" y2="26" gradientUnits="userSpaceOnUse">
+            <stop stop-color="rgba(253, 224, 71, 0.72)" />
+            <stop offset="1" stop-color="rgba(253, 224, 71, 0)" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- 일렁이는 바다 & 돛단배 -->
+    <div class="ocean-layer">
+      <div class="ocean-base"></div>
+      <div class="wave-track wave-back">
+        <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+          <path d="M0 24C120 6 240 40 360 22C480 4 600 38 720 20C840 2 960 36 1080 20C1200 4 1320 38 1440 22V44H0Z" fill="currentColor" />
+        </svg>
+        <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+          <path d="M0 24C120 6 240 40 360 22C480 4 600 38 720 20C840 2 960 36 1080 20C1200 4 1320 38 1440 22V44H0Z" fill="currentColor" />
+        </svg>
+      </div>
+
+      <!-- 바다 위 둥실거리는 돛단배 -->
+      <div class="boat-track">
+        <svg class="boat-svg" viewBox="0 0 64 48" width="52" height="39">
+          <line x1="30" y1="6" x2="30" y2="35" stroke="#5D4037" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M31 8L51 31H31V8Z" fill="#FFFDF7" />
+          <path d="M29 14L14 31H29V14Z" fill="#FDE68A" />
+          <path d="M8 33H56L48 43H16L8 33Z" fill="#E11D48" />
+          <path d="M12 33H52L50 36H14L12 33Z" fill="#FFFDF7" />
+        </svg>
+      </div>
+
+      <div class="wave-track wave-front">
+        <svg viewBox="0 0 1440 34" preserveAspectRatio="none">
+          <path d="M0 16C120 30 240 2 360 16C480 30 600 2 720 16C840 30 960 2 1080 16C1200 30 1320 2 1440 16V34H0Z" fill="currentColor" />
+        </svg>
+        <svg viewBox="0 0 1440 34" preserveAspectRatio="none">
+          <path d="M0 16C120 30 240 2 360 16C480 30 600 2 720 16C840 30 960 2 1080 16C1200 30 1320 2 1440 16V34H0Z" fill="currentColor" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- 해안도로 & 지나다니는 투어버스 + 서핑 캠핑카 -->
+    <div class="coastal-road">
+      <div class="road-rail"></div>
+      <div class="road-lane"></div>
+
+      <!-- 왼쪽 → 오른쪽: 투어 버스 -->
+      <div class="vehicle bus-drive">
+        <svg class="bus-svg" viewBox="0 0 148 56" width="128" height="48">
+          <polygon class="headlight-beam" points="122,33 148,25 148,45 122,40" fill="url(#busLight)" />
+          <rect x="20" y="6" width="60" height="4" rx="2" fill="#475569" />
+          <rect x="26" y="1" width="18" height="6" rx="1.5" fill="#FACC15" />
+          <rect x="48" y="2" width="16" height="5" rx="1.5" fill="#38BDF8" />
+          <rect x="67" y="3" width="10" height="4" rx="1.2" fill="#F43F5E" />
+          <rect x="8" y="10" width="116" height="33" rx="8" fill="#FFFDF7" />
+          <path d="M8 29H124V37C124 40.3 121.3 43 118 43H14C10.7 43 8 40.3 8 37V29Z" fill="#F26430" />
+          <rect x="8" y="26.5" width="116" height="3.2" fill="#0E7C86" />
+          <rect x="16" y="15" width="18" height="9" rx="2" class="bus-window" />
+          <rect x="38" y="15" width="18" height="9" rx="2" class="bus-window" />
+          <rect x="60" y="15" width="18" height="9" rx="2" class="bus-window" />
+          <rect x="82" y="15" width="16" height="9" rx="2" class="bus-window" />
+          <path d="M102 15H117C119.5 15 121.5 17 121.5 19.5V24H102V15Z" class="bus-window" />
+          <rect x="8" y="32" width="4" height="6" rx="1" fill="#EF4444" />
+          <rect x="119" y="33" width="5" height="5" rx="1.5" fill="#FEF08A" />
+          <g class="wheel">
+            <circle cx="32" cy="43" r="8.5" fill="#1E293B" />
+            <circle cx="32" cy="43" r="4" fill="#CBD5E1" />
+            <line x1="32" y1="39" x2="32" y2="47" stroke="#64748B" stroke-width="1.4" />
+          </g>
+          <g class="wheel">
+            <circle cx="100" cy="43" r="8.5" fill="#1E293B" />
+            <circle cx="100" cy="43" r="4" fill="#CBD5E1" />
+            <line x1="100" y1="39" x2="100" y2="47" stroke="#64748B" stroke-width="1.4" />
+          </g>
+          <defs>
+            <linearGradient id="busLight" x1="122" y1="35" x2="148" y2="35" gradientUnits="userSpaceOnUse">
+              <stop stop-color="rgba(254, 240, 138, 0.78)" />
+              <stop offset="1" stop-color="rgba(254, 240, 138, 0)" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- 오른쪽 → 왼쪽: 민트 서핑 캠핑카 -->
+      <div class="vehicle van-drive">
+        <svg class="van-svg" viewBox="0 0 112 46" width="84" height="35">
+          <polygon class="headlight-beam" points="22,29 0,22 0,38 22,34" fill="url(#vanLight)" />
+          <ellipse cx="62" cy="6" rx="22" ry="3.2" fill="#FB7185" />
+          <line x1="40" y1="6" x2="84" y2="6" stroke="#FFFDF7" stroke-width="1.1" />
+          <path d="M22 25C22 14 27 9 36 9H88C93 9 96 12.5 96 17V34C96 36.2 94.2 38 92 38H26C23.8 38 22 36.2 22 34V25Z" fill="#FFFDF7" />
+          <path d="M22 24H96V34C96 36.2 94.2 38 92 38H26C23.8 38 22 36.2 22 34V24Z" fill="#14B8A6" />
+          <path d="M27 21C27 15.8 30.5 13 35 13H43V21H27Z" class="bus-window" />
+          <rect x="47" y="13" width="18" height="8" rx="1.8" class="bus-window" />
+          <rect x="69" y="13" width="19" height="8" rx="1.8" class="bus-window" />
+          <rect x="22" y="29" width="4" height="4.5" rx="1" fill="#FEF08A" />
+          <rect x="92" y="28" width="4" height="5" rx="1" fill="#EF4444" />
+          <g class="wheel wheel-rev">
+            <circle cx="38" cy="38" r="6.8" fill="#1E293B" />
+            <circle cx="38" cy="38" r="3" fill="#CBD5E1" />
+            <line x1="38" y1="34.5" x2="38" y2="41.5" stroke="#64748B" stroke-width="1.2" />
+          </g>
+          <g class="wheel wheel-rev">
+            <circle cx="80" cy="38" r="6.8" fill="#1E293B" />
+            <circle cx="80" cy="38" r="3" fill="#CBD5E1" />
+            <line x1="80" y1="34.5" x2="80" y2="41.5" stroke="#64748B" stroke-width="1.2" />
+          </g>
+          <defs>
+            <linearGradient id="vanLight" x1="22" y1="31" x2="0" y2="31" gradientUnits="userSpaceOnUse">
+              <stop stop-color="rgba(254, 240, 138, 0.72)" />
+              <stop offset="1" stop-color="rgba(254, 240, 138, 0)" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+  </section>
 
   <main class="container main-content">
     <!-- 검색 & 필터 영역 -->
