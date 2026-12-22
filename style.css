@@ -1,47 +1,111 @@
 /* =========================================================
-   기본 테마 변수 (라이트 / 다크모드 지원)
+   기본 테마 변수 — 해안 로드트립(Coastal Road Trip) 테마
    ========================================================= */
-[hidden] {
-  display: none !important;
-}
 :root {
-  --bg: #f5f7fb;
-  --surface: #ffffff;
-  --surface-alt: #f0f4fa;
-  --border: #dce3ee;
-  --text: #1b2430;
-  --text-muted: #5b6778;
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --accent: #7c3aed;
-  --accent-hover: #6d28d9;
-  --success: #059669;
-  --success-bg: #ecfdf5;
-  --success-text: #047857;
+  --bg-top: #cbeafe;
+  --bg-mid: #e6f4f8;
+  --bg-bottom: #fef3dc;
+
+  --surface: rgba(255, 253, 248, 0.9);
+  --surface-solid: #fffdf8;
+  --surface-alt: rgba(232, 244, 246, 0.85);
+  --border: rgba(14, 124, 134, 0.2);
+  --border-strong: rgba(14, 124, 134, 0.36);
+  --text: #163042;
+  --text-muted: #4b6577;
+
+  --primary: #0e7c86;
+  --primary-hover: #0a6069;
+  --accent: #f26430;
+  --accent-hover: #d9501e;
+  --accent-grad: linear-gradient(135deg, #f97316, #ef4444);
+  --success: #0f9d73;
+  --success-bg: #e6f9f2;
+  --success-text: #0b6e51;
   --danger: #dc2626;
   --danger-bg: #fef2f2;
-  --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-  --radius: 14px;
-  --radius-sm: 9px;
+  --shadow: 0 10px 28px rgba(14, 72, 92, 0.11);
+  --shadow-hover: 0 16px 34px rgba(14, 72, 92, 0.18);
+  --radius: 18px;
+  --radius-sm: 11px;
+
+  --sky-grad: linear-gradient(180deg, #38bdf8 0%, #86d5fa 44%, #d6f0fc 76%, #fde6c3 100%);
+  --cloud-color: rgba(255, 255, 255, 0.9);
+  --plane-color: #ffffff;
+  --bird-color: rgba(22, 48, 66, 0.55);
+  --mtn-far: #8bbad4;
+  --mtn-mid: #4e9da4;
+  --mtn-near: #2b8a78;
+  --ocean-base: #0b90a6;
+  --wave-back: rgba(34, 211, 238, 0.42);
+  --wave-front: #087f95;
+  --road-bg: #334155;
+  --road-rail: #e2e8f0;
+  --window-color: #38bdf8;
+  --hero-ink: #0f293a;
+  --hero-sub: #1e4258;
+  --hero-pill-bg: rgba(255, 253, 248, 0.82);
+  --board-bg: #102a38;
+  --board-ink: #fef08a;
+  --beam-opacity: 0.12;
+  --stars-opacity: 0;
+  --sun-opacity: 1;
+  --moon-opacity: 0;
 }
 
 body.dark {
-  --bg: #0f172a;
-  --surface: #1e293b;
-  --surface-alt: #273549;
-  --border: #334155;
-  --text: #f1f5f9;
-  --text-muted: #94a3b8;
-  --primary: #3b82f6;
-  --primary-hover: #2563eb;
-  --accent: #8b5cf6;
-  --accent-hover: #7c3aed;
+  --bg-top: #091124;
+  --bg-mid: #10203a;
+  --bg-bottom: #182b47;
+
+  --surface: rgba(15, 27, 48, 0.86);
+  --surface-solid: #11203a;
+  --surface-alt: rgba(30, 48, 78, 0.8);
+  --border: rgba(125, 211, 252, 0.2);
+  --border-strong: rgba(45, 212, 191, 0.45);
+  --text: #ecf4fb;
+  --text-muted: #9eb4ca;
+
+  --primary: #14b8a6;
+  --primary-hover: #0d9488;
+  --accent: #fb923c;
+  --accent-hover: #f97316;
+  --accent-grad: linear-gradient(135deg, #fb923c, #f43f5e);
   --success: #10b981;
-  --success-bg: rgba(16, 185, 129, 0.16);
+  --success-bg: rgba(16, 185, 129, 0.18);
   --success-text: #6ee7b7;
   --danger: #f87171;
-  --danger-bg: rgba(239, 68, 68, 0.16);
-  --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --danger-bg: rgba(239, 68, 68, 0.18);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 18px 38px rgba(0, 0, 0, 0.52);
+
+  --sky-grad: linear-gradient(180deg, #070d1f 0%, #111f40 48%, #1e355e 82%, #314b70 100%);
+  --cloud-color: rgba(148, 178, 214, 0.22);
+  --plane-color: rgba(226, 232, 240, 0.88);
+  --bird-color: rgba(226, 232, 240, 0.35);
+  --mtn-far: #263d63;
+  --mtn-mid: #1a4759;
+  --mtn-near: #145452;
+  --ocean-base: #0b4a66;
+  --wave-back: rgba(56, 189, 248, 0.26);
+  --wave-front: #0c3d57;
+  --road-bg: #1e293b;
+  --road-rail: #64748b;
+  --window-color: #fde68a;
+  --hero-ink: #f8fafc;
+  --hero-sub: #cbd5e1;
+  --hero-pill-bg: rgba(15, 27, 48, 0.72);
+  --board-bg: #07131f;
+  --board-ink: #fde047;
+  --beam-opacity: 0.92;
+  --stars-opacity: 1;
+  --sun-opacity: 0;
+  --moon-opacity: 1;
+}
+
+/* HTML hidden 속성 강제 보장 (display: flex/grid 충돌 방지) */
+[hidden] {
+  display: none !important;
 }
 
 *,
@@ -54,12 +118,15 @@ body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
     "Noto Sans KR", "Malgun Gothic", sans-serif;
-  background: var(--bg);
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-bottom) 100%);
   color: var(--text);
   line-height: 1.55;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+  transition: color 0.25s ease, background 0.3s ease;
 }
 
 img {
@@ -72,6 +139,11 @@ input,
 select {
   font: inherit;
   color: inherit;
+}
+
+select.input option {
+  background: var(--surface-solid);
+  color: var(--text);
 }
 
 code {
@@ -87,14 +159,60 @@ code {
 }
 
 /* =========================================================
-   헤더 & API 키 설정 배너
+   스크롤 뒤 고정 여행 분위기 배경 (Ambient Layer)
+   ========================================================= */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ambient-cloud {
+  position: absolute;
+  border-radius: 999px;
+  background: var(--cloud-color);
+  filter: blur(18px);
+  opacity: 0.55;
+}
+
+.ambient-cloud-1 {
+  width: 320px;
+  height: 110px;
+  top: 46%;
+  left: -90px;
+  animation: floatAmbient 14s ease-in-out infinite alternate;
+}
+
+.ambient-cloud-2 {
+  width: 360px;
+  height: 120px;
+  top: 66%;
+  right: -110px;
+  animation: floatAmbient 18s ease-in-out infinite alternate-reverse;
+}
+
+.ambient-horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 18vh;
+  background: linear-gradient(180deg, transparent 0%, rgba(14, 124, 134, 0.14) 100%);
+}
+
+/* =========================================================
+   헤더 (반투명 씨글래스)
    ========================================================= */
 .site-header {
   background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 30;
 }
 
 .header-inner {
@@ -102,7 +220,7 @@ code {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 14px 0;
+  padding: 12px 0;
   flex-wrap: wrap;
 }
 
@@ -113,20 +231,21 @@ code {
 }
 
 .brand-badge {
-  font-size: 1.75rem;
-  line-height: 1;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
 }
 
 .brand-title {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 1.24rem;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .brand-subtitle {
-  margin: 2px 0 0;
-  font-size: 0.84rem;
+  margin: 1px 0 0;
+  font-size: 0.82rem;
   color: var(--text-muted);
 }
 
@@ -170,18 +289,410 @@ code {
 }
 
 /* =========================================================
-   공통 패널 · 버튼 · 입력 컨트롤
+   애니메이션 해안 여행 풍경 히어로
+   (하늘 · 태양/달 · 별 · 비행기 · 구름 · 산 · 등대 · 바다 · 배 · 버스 · 캠핑카)
+   ========================================================= */
+.scenic-hero {
+  position: relative;
+  width: 100%;
+  height: 304px;
+  background: var(--sky-grad);
+  overflow: hidden;
+  z-index: 1;
+  transition: background 0.4s ease;
+}
+
+/* 별 (다크모드) */
+.scene-stars {
+  position: absolute;
+  inset: 0 0 110px 0;
+  opacity: var(--stars-opacity);
+  transition: opacity 0.45s ease;
+}
+
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fef9c3;
+  box-shadow: 0 0 6px #fef08a;
+  animation: twinkle 2.8s ease-in-out infinite alternate;
+}
+
+.s1 { top: 18%; left: 10%; animation-delay: 0.1s; }
+.s2 { top: 32%; left: 22%; width: 2px; height: 2px; animation-delay: 0.9s; }
+.s3 { top: 14%; left: 36%; animation-delay: 1.5s; }
+.s4 { top: 26%; left: 48%; width: 2.5px; height: 2.5px; animation-delay: 0.4s; }
+.s5 { top: 16%; left: 61%; animation-delay: 1.9s; }
+.s6 { top: 35%; left: 72%; width: 2px; height: 2px; animation-delay: 0.7s; }
+.s7 { top: 22%; left: 82%; animation-delay: 1.2s; }
+.s8 { top: 12%; left: 91%; width: 2.5px; height: 2.5px; animation-delay: 0.3s; }
+.s9 { top: 44%; left: 15%; width: 2px; height: 2px; animation-delay: 1.7s; }
+.s10 { top: 40%; left: 56%; width: 2px; height: 2px; animation-delay: 2.1s; }
+
+/* 태양 / 달 */
+.celestial {
+  position: absolute;
+  top: 26px;
+  right: clamp(22px, 11vw, 150px);
+  width: 68px;
+  height: 68px;
+}
+
+.sun-orb {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fef9c3 0%, #fde047 55%, #fb923c 100%);
+  box-shadow: 0 0 0 12px rgba(253, 224, 71, 0.24), 0 0 42px rgba(251, 146, 60, 0.55);
+  opacity: var(--sun-opacity);
+  animation: sunPulse 5s ease-in-out infinite alternate;
+  transition: opacity 0.4s ease;
+}
+
+.moon-orb {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  box-shadow: -14px 8px 0 0 #fef08a;
+  filter: drop-shadow(0 0 14px rgba(254, 240, 138, 0.65));
+  opacity: var(--moon-opacity);
+  transform: rotate(-18deg);
+  transition: opacity 0.4s ease;
+}
+
+/* 비행기 */
+.plane-track {
+  position: absolute;
+  top: 32px;
+  left: -170px;
+  color: var(--plane-color);
+  animation: flyPlane 26s linear infinite;
+  z-index: 2;
+}
+
+/* 구름 */
+.cloud {
+  position: absolute;
+  color: var(--cloud-color);
+  left: -160px;
+  z-index: 2;
+}
+
+.cloud-1 {
+  top: 22px;
+  animation: driftCloud 44s linear infinite;
+  animation-delay: -12s;
+}
+
+.cloud-2 {
+  top: 66px;
+  opacity: 0.85;
+  animation: driftCloud 58s linear infinite;
+  animation-delay: -34s;
+}
+
+.cloud-3 {
+  top: 40px;
+  opacity: 0.72;
+  animation: driftCloud 72s linear infinite;
+  animation-delay: -52s;
+}
+
+/* 갈매기 */
+.bird {
+  position: absolute;
+  color: var(--bird-color);
+  z-index: 3;
+}
+
+.bird-1 {
+  top: 86px;
+  right: 26%;
+  animation: glideBird 6.5s ease-in-out infinite;
+}
+
+.bird-2 {
+  top: 102px;
+  right: 22%;
+  animation: glideBird 5.5s ease-in-out infinite reverse;
+}
+
+/* 히어로 카피 */
+.hero-copy-wrap {
+  position: relative;
+  z-index: 8;
+  height: 100%;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 30px;
+}
+
+.hero-copy {
+  max-width: 560px;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--hero-pill-bg);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--primary);
+  box-shadow: 0 4px 12px rgba(14, 72, 92, 0.08);
+}
+
+.hero-heading {
+  margin: 10px 0 4px;
+  font-size: clamp(1.42rem, 3.1vw, 2.08rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--hero-ink);
+  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.35);
+}
+
+body.dark .hero-heading {
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+}
+
+.hero-sub {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--hero-sub);
+}
+
+/* 산맥 레이어 */
+.mountains {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+.mountains-far {
+  bottom: 72px;
+  height: 148px;
+  color: var(--mtn-far);
+  z-index: 3;
+}
+
+.mountains-mid {
+  bottom: 66px;
+  height: 122px;
+  color: var(--mtn-mid);
+  z-index: 4;
+}
+
+.mountains-near {
+  bottom: 64px;
+  height: 98px;
+  color: var(--mtn-near);
+  z-index: 5;
+}
+
+/* 좌측 나무 & 우측 등대 (언덕 능선에 맞춰 안착) */
+.trees-left {
+  position: absolute;
+  left: clamp(6px, 3.2vw, 56px);
+  bottom: 104px;
+  z-index: 6;
+}
+
+.cliff-right {
+  position: absolute;
+  right: clamp(4px, 3.5vw, 68px);
+  bottom: 110px;
+  z-index: 6;
+}
+
+.lighthouse-beam {
+  opacity: var(--beam-opacity);
+  animation: beamPulse 3.6s ease-in-out infinite alternate;
+  transition: opacity 0.4s ease;
+}
+
+/* 바다 & 파도 & 돛단배 */
+.ocean-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 38px;
+  height: 52px;
+  z-index: 7;
+  overflow: hidden;
+}
+
+.ocean-base {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36px;
+  background: var(--ocean-base);
+}
+
+.wave-track {
+  position: absolute;
+  left: 0;
+  display: flex;
+  width: 200%;
+}
+
+.wave-track svg {
+  width: 50%;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.wave-back {
+  top: 0;
+  height: 34px;
+  color: var(--wave-back);
+  animation: waveScroll 14s linear infinite;
+}
+
+.wave-front {
+  bottom: 0;
+  height: 26px;
+  color: var(--wave-front);
+  animation: waveScroll 9s linear infinite reverse;
+}
+
+.boat-track {
+  position: absolute;
+  left: -70px;
+  bottom: 10px;
+  z-index: 2;
+  animation: sailBoat 34s linear infinite;
+  animation-delay: -10s;
+}
+
+.boat-svg {
+  animation: bobBoat 2.6s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+/* 해안도로 & 버스/캠핑카 */
+.coastal-road {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40px;
+  background: var(--road-bg);
+  z-index: 9;
+  overflow: hidden;
+}
+
+.road-rail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--road-rail) 0 26px,
+    rgba(148, 163, 184, 0.35) 26px 34px
+  );
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.road-lane {
+  position: absolute;
+  top: 21px;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(253, 224, 71, 0.72) 0 24px,
+    transparent 24px 48px
+  );
+}
+
+.vehicle {
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  will-change: transform;
+}
+
+.bus-drive {
+  bottom: 1px;
+  z-index: 3;
+  animation: driveBus 15s linear infinite;
+  animation-delay: -3s;
+}
+
+.bus-svg {
+  animation: roadBounce 0.55s ease-in-out infinite;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.28));
+}
+
+.van-drive {
+  bottom: 12px;
+  z-index: 2;
+  animation: driveVan 21s linear infinite;
+  animation-delay: -9s;
+}
+
+.van-svg {
+  animation: roadBounce 0.65s ease-in-out infinite reverse;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.24));
+}
+
+.bus-window {
+  fill: var(--window-color);
+  transition: fill 0.3s ease;
+}
+
+.headlight-beam {
+  opacity: var(--beam-opacity);
+  transition: opacity 0.35s ease;
+}
+
+.wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wheelSpin 0.85s linear infinite;
+}
+
+.wheel-rev {
+  animation-direction: reverse;
+  animation-duration: 0.72s;
+}
+
+/* =========================================================
+   메인 컨테이너 & 공통 패널 / 버튼 / 입력 컨트롤
    ========================================================= */
 .main-content {
+  position: relative;
+  z-index: 10;
   flex: 1;
-  padding: 24px 0 48px;
+  padding: 0 0 56px;
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
+.search-panel {
+  margin-top: -18px;
+  border-color: var(--border-strong);
+  box-shadow: 0 14px 34px rgba(14, 72, 92, 0.14);
+}
+
 .panel {
   background: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 20px;
@@ -198,22 +709,23 @@ code {
 
 .panel-header h2 {
   margin: 0;
-  font-size: 1.1rem;
-  font-weight: 700;
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .panel-desc {
   margin: 4px 0 0;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   color: var(--text-muted);
 }
 
 .input {
   width: 100%;
-  padding: 10px 12px;
+  padding: 10px 13px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: var(--surface);
+  background: var(--surface-solid);
   color: var(--text);
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -221,7 +733,7 @@ code {
 
 .input:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  box-shadow: 0 0 0 3px rgba(14, 124, 134, 0.18);
 }
 
 .btn {
@@ -232,11 +744,11 @@ code {
   padding: 10px 15px;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.9rem;
   cursor: pointer;
   text-decoration: none;
-  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.14s ease, background-color 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
   white-space: nowrap;
 }
 
@@ -261,25 +773,29 @@ code {
 .btn-primary {
   background: var(--primary);
   color: #ffffff;
+  box-shadow: 0 4px 12px rgba(14, 124, 134, 0.24);
 }
 
 .btn-primary:hover:not(:disabled) {
   background: var(--primary-hover);
+  box-shadow: 0 6px 16px rgba(14, 124, 134, 0.34);
 }
 
 .btn-accent {
-  background: var(--accent);
+  background: var(--accent-grad);
   color: #ffffff;
+  box-shadow: 0 4px 14px rgba(242, 100, 48, 0.32);
 }
 
 .btn-accent:hover:not(:disabled) {
-  background: var(--accent-hover);
+  filter: brightness(1.06);
+  box-shadow: 0 6px 18px rgba(242, 100, 48, 0.42);
 }
 
 .btn-success {
   background: var(--success-bg);
   color: var(--success-text);
-  border-color: rgba(5, 150, 105, 0.3);
+  border-color: rgba(15, 157, 115, 0.32);
 }
 
 .btn-success.is-active,
@@ -289,18 +805,19 @@ code {
 }
 
 .btn-outline {
-  background: transparent;
+  background: var(--surface-solid);
   border-color: var(--border);
   color: var(--text);
 }
 
 .btn-outline:hover:not(:disabled) {
   background: var(--surface-alt);
+  border-color: var(--border-strong);
 }
 
 .btn-outline.is-active {
   border-color: var(--primary);
-  background: rgba(37, 99, 235, 0.1);
+  background: rgba(14, 124, 134, 0.12);
   color: var(--primary);
 }
 
@@ -321,12 +838,12 @@ code {
 .pill {
   display: inline-flex;
   align-items: center;
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  background: var(--surface-alt);
-  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: rgba(14, 124, 134, 0.12);
+  color: var(--primary);
 }
 
 /* =========================================================
@@ -346,18 +863,31 @@ code {
 }
 
 .field label {
-  font-size: 0.82rem;
-  font-weight: 700;
+  font-size: 0.8rem;
+  font-weight: 800;
   color: var(--text-muted);
+  letter-spacing: 0.01em;
 }
 
 /* =========================================================
-   랜덤 룰렛 & 방문 진행률 대시보드
+   랜덤 룰렛 (출발 안내판 스타일) & 방문 진행률 (여행 여권 스타일)
    ========================================================= */
 .feature-grid {
   display: grid;
   grid-template-columns: 1.65fr 1fr;
   gap: 20px;
+}
+
+.roulette-panel {
+  border-top: 4px solid var(--accent);
+}
+
+.progress-panel {
+  border-top: 4px solid var(--primary);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
 }
 
 .roulette-controls {
@@ -383,8 +913,13 @@ code {
   border: 1px solid var(--border);
   border-radius: 999px;
   font-size: 0.84rem;
+  font-weight: 600;
   cursor: pointer;
-  background: var(--surface-alt);
+  background: var(--surface-solid);
+}
+
+.chip-option input {
+  accent-color: var(--primary);
 }
 
 .checkbox-option {
@@ -392,8 +927,12 @@ code {
   align-items: center;
   gap: 6px;
   font-size: 0.86rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
+}
+
+.checkbox-option input {
+  accent-color: var(--accent);
 }
 
 .roulette-stage {
@@ -404,39 +943,40 @@ code {
 
 .roulette-slot {
   flex: 1;
-  min-height: 52px;
-  padding: 12px 16px;
+  min-height: 56px;
+  padding: 12px 18px;
   border-radius: var(--radius-sm);
-  border: 2px dashed var(--border);
-  background: var(--surface-alt);
+  border: 2px solid rgba(14, 124, 134, 0.25);
+  background: var(--board-bg);
+  color: var(--board-ink);
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   font-size: 1.04rem;
   font-weight: 800;
-  transition: border-color 0.2s ease, transform 0.15s ease, background-color 0.2s ease;
+  letter-spacing: -0.01em;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .roulette-slot.is-spinning {
   border-color: var(--accent);
-  border-style: solid;
-  color: var(--accent);
+  color: #fff7ed;
 }
 
 .roulette-slot.is-winner {
   border-color: var(--success);
-  border-style: solid;
-  background: var(--success-bg);
-  color: var(--success-text);
+  background: linear-gradient(135deg, #065f46, #0f9d73);
+  color: #ffffff;
 }
 
 .roulette-winner {
   margin-top: 14px;
   padding: 14px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--surface-alt);
+  border: 2px dashed rgba(242, 100, 48, 0.45);
+  background: var(--surface-solid);
   display: flex;
   gap: 14px;
   align-items: flex-start;
@@ -444,12 +984,12 @@ code {
 }
 
 .winner-thumb {
-  width: 112px;
-  height: 84px;
+  width: 118px;
+  height: 88px;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 10px;
   flex-shrink: 0;
-  background: var(--border);
+  background: var(--surface-alt);
 }
 
 .winner-body {
@@ -467,7 +1007,7 @@ code {
 
 .winner-title {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.02rem;
   font-weight: 800;
 }
 
@@ -484,13 +1024,6 @@ code {
 }
 
 /* 방문 현황 카드 */
-.progress-panel {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
-}
-
 .stats-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -499,26 +1032,29 @@ code {
 
 .stat-box {
   background: var(--surface-alt);
+  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 12px 10px;
+  padding: 13px 10px;
   text-align: center;
 }
 
 .stat-box-accent {
   background: var(--success-bg);
+  border-color: rgba(15, 157, 115, 0.35);
 }
 
 .stat-label {
   display: block;
   font-size: 0.76rem;
+  font-weight: 700;
   color: var(--text-muted);
 }
 
 .stat-value {
   display: block;
   margin-top: 4px;
-  font-size: 1.35rem;
-  font-weight: 800;
+  font-size: 1.42rem;
+  font-weight: 900;
 }
 
 .stat-box-accent .stat-value {
@@ -528,13 +1064,14 @@ code {
 .progress-wrap {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
 }
 
 .progress-meta {
   display: flex;
   justify-content: space-between;
-  font-size: 0.84rem;
+  font-size: 0.85rem;
+  font-weight: 700;
 }
 
 .progress-bar {
@@ -543,7 +1080,25 @@ code {
   border: none;
   border-radius: 999px;
   overflow: hidden;
-  accent-color: var(--success);
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--surface-alt);
+}
+
+.progress-bar::-webkit-progress-bar {
+  background: var(--surface-alt);
+  border-radius: 999px;
+}
+
+.progress-bar::-webkit-progress-value {
+  background: linear-gradient(90deg, #14b8a6, #f97316);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.progress-bar::-moz-progress-bar {
+  background: linear-gradient(90deg, #14b8a6, #f97316);
+  border-radius: 999px;
 }
 
 .progress-footer {
@@ -574,36 +1129,46 @@ code {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 14px;
+  padding: 9px 15px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface);
+  backdrop-filter: blur(8px);
   color: var(--text-muted);
   font-weight: 700;
   font-size: 0.88rem;
   cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+}
+
+.tab:hover {
+  transform: translateY(-1px);
+  color: var(--primary);
+  border-color: var(--border-strong);
 }
 
 .tab.is-active {
   background: var(--primary);
   border-color: var(--primary);
   color: #ffffff;
+  box-shadow: 0 4px 14px rgba(14, 124, 134, 0.28);
 }
 
 .tab-count {
   font-size: 0.78rem;
   padding: 1px 7px;
   border-radius: 999px;
-  background: rgba(148, 163, 184, 0.22);
+  background: rgba(148, 163, 184, 0.24);
 }
 
 .tab.is-active .tab-count {
-  background: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.26);
 }
 
 .result-meta {
   margin: 0;
   font-size: 0.86rem;
+  font-weight: 700;
   color: var(--text-muted);
 }
 
@@ -614,7 +1179,7 @@ code {
   background: var(--danger-bg);
   color: var(--danger);
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .loading-box {
@@ -624,45 +1189,53 @@ code {
   justify-content: center;
   gap: 12px;
   padding: 44px 16px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
   color: var(--text-muted);
+  font-weight: 600;
 }
 
 .spinner {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border: 4px solid var(--border);
   border-top-color: var(--primary);
+  border-right-color: var(--accent);
   border-radius: 50%;
-  animation: spin 0.8s linear infinite;
+  animation: spin 0.85s linear infinite;
 }
 
 /* =========================================================
-   관광지 카드 그리드
+   관광지 카드 그리드 (여행 엽서 · 여권 도장 스타일)
    ========================================================= */
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-  gap: 18px;
+  gap: 20px;
 }
 
 .card {
   background: var(--surface);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow);
-  transition: transform 0.16s ease, border-color 0.16s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-5px);
   border-color: var(--primary);
+  box-shadow: var(--shadow-hover);
 }
 
 .card.is-visited {
-  border-color: rgba(5, 150, 105, 0.45);
+  border-color: rgba(15, 157, 115, 0.55);
 }
 
 .card-media {
@@ -677,46 +1250,53 @@ code {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: filter 0.2s ease, transform 0.25s ease;
+  transition: filter 0.22s ease, transform 0.3s ease;
 }
 
 .card:hover .card-img {
-  transform: scale(1.03);
+  transform: scale(1.05);
 }
 
 .card.is-visited .card-img {
-  filter: grayscale(28%);
+  filter: grayscale(24%) brightness(0.95);
 }
 
 .card-badge-group {
   position: absolute;
   top: 10px;
   left: 10px;
+  right: 10px;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 6px;
 }
 
 .badge {
-  padding: 4px 9px;
+  padding: 4px 10px;
   border-radius: 999px;
   font-size: 0.74rem;
   font-weight: 800;
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(6px);
 }
 
 .badge-type {
-  background: rgba(15, 23, 42, 0.72);
+  background: rgba(15, 41, 58, 0.76);
   color: #ffffff;
 }
 
+/* 방문 완료: 여권 입국 스탬프 느낌 */
 .badge-visited {
-  background: var(--success);
+  background: rgba(15, 157, 115, 0.94);
   color: #ffffff;
+  border: 1.5px dashed rgba(255, 255, 255, 0.85);
+  border-radius: 7px;
+  transform: rotate(-2.5deg);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
 }
 
 .card-body {
-  padding: 14px 15px 15px;
+  padding: 15px 16px 16px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -725,10 +1305,11 @@ code {
 
 .card-title {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.02rem;
   font-weight: 800;
   cursor: pointer;
   line-height: 1.35;
+  letter-spacing: -0.015em;
 }
 
 .card.is-visited .card-title {
@@ -749,16 +1330,19 @@ code {
 .card-memo-preview {
   margin: 0;
   padding: 7px 10px;
-  border-radius: 8px;
+  border-radius: 9px;
   background: var(--surface-alt);
+  border-left: 3px solid var(--accent);
   font-size: 0.82rem;
   color: var(--text);
   word-break: break-word;
 }
 
+/* 티켓 절취선 느낌 액션 영역 */
 .card-actions {
   margin-top: auto;
-  padding-top: 8px;
+  padding-top: 11px;
+  border-top: 1.5px dashed var(--border);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
@@ -767,15 +1351,16 @@ code {
 .empty-state {
   text-align: center;
   padding: 48px 16px;
-  border: 1px dashed var(--border);
+  border: 2px dashed var(--border);
   border-radius: var(--radius);
   background: var(--surface);
+  backdrop-filter: blur(8px);
 }
 
 .empty-title {
   margin: 0;
-  font-size: 1.05rem;
-  font-weight: 700;
+  font-size: 1.06rem;
+  font-weight: 800;
 }
 
 .empty-sub {
@@ -797,38 +1382,40 @@ code {
 
 .page-info {
   font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--text-muted);
+  font-weight: 800;
+  color: var(--text);
+  background: var(--surface);
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
 }
 
 /* =========================================================
-   상세 모달
+   상세 모달 (여행 엽서 팝업)
    ========================================================= */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.62);
+  background: rgba(9, 17, 36, 0.66);
+  backdrop-filter: blur(5px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 16px;
-  z-index: 50;
-}
-
-.modal-backdrop[hidden] {
-  display: none;
+  z-index: 60;
 }
 
 .modal-dialog {
-  width: min(640px, 100%);
+  width: min(650px, 100%);
   max-height: 90vh;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  background: var(--surface-solid);
+  border: 1px solid var(--border-strong);
+  border-radius: 22px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.38);
+  animation: fadeUp 0.2s ease;
 }
 
 .modal-header {
@@ -836,13 +1423,14 @@ code {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 18px;
+  padding: 15px 20px;
   border-bottom: 1px solid var(--border);
+  background: var(--surface-alt);
 }
 
 .modal-title {
   margin: 0;
-  font-size: 1.12rem;
+  font-size: 1.14rem;
   font-weight: 800;
 }
 
@@ -852,7 +1440,7 @@ code {
 }
 
 .modal-body {
-  padding: 18px;
+  padding: 20px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -863,7 +1451,7 @@ code {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: var(--radius-sm);
+  border-radius: 14px;
   background: var(--surface-alt);
 }
 
@@ -875,9 +1463,10 @@ code {
 
 .detail-meta {
   margin: 0;
-  padding: 12px 14px;
+  padding: 13px 15px;
   border-radius: var(--radius-sm);
   background: var(--surface-alt);
+  border: 1px solid var(--border);
   display: grid;
   gap: 8px;
 }
@@ -890,7 +1479,7 @@ code {
 }
 
 .detail-meta dt {
-  font-weight: 700;
+  font-weight: 800;
   color: var(--text-muted);
 }
 
@@ -901,14 +1490,14 @@ code {
 
 .modal-section h3 {
   margin: 0 0 8px;
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   font-weight: 800;
 }
 
 .modal-overview {
   margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.65;
+  font-size: 0.91rem;
+  line-height: 1.68;
   color: var(--text);
   white-space: pre-line;
 }
@@ -921,7 +1510,7 @@ code {
 
 .memo-status {
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--success-text);
 }
 
@@ -931,11 +1520,14 @@ code {
 }
 
 /* =========================================================
-   푸터 & 반응형
+   푸터
    ========================================================= */
 .site-footer {
+  position: relative;
+  z-index: 10;
   border-top: 1px solid var(--border);
   background: var(--surface);
+  backdrop-filter: blur(12px);
   padding: 18px 0;
   font-size: 0.82rem;
   color: var(--text-muted);
@@ -952,23 +1544,91 @@ code {
   margin: 0;
 }
 
+/* =========================================================
+   애니메이션 키프레임
+   ========================================================= */
 @keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+  to { transform: rotate(360deg); }
 }
 
 @keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes driftCloud {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(100vw + 340px)); }
+}
+
+@keyframes flyPlane {
+  from { transform: translateX(0) translateY(0); }
+  50% { transform: translateX(calc(55vw + 100px)) translateY(-8px); }
+  to { transform: translateX(calc(100vw + 360px)) translateY(2px); }
+}
+
+@keyframes sunPulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+@keyframes twinkle {
+  from { opacity: 0.35; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes glideBird {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-18px, -8px); }
+}
+
+@keyframes beamPulse {
+  from { opacity: calc(var(--beam-opacity) * 0.55); }
+  to { opacity: var(--beam-opacity); }
+}
+
+@keyframes waveScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes sailBoat {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(100vw + 160px)); }
+}
+
+@keyframes bobBoat {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-4px) rotate(1.8deg); }
+}
+
+@keyframes driveBus {
+  from { transform: translateX(-160px); }
+  to { transform: translateX(calc(100vw + 170px)); }
+}
+
+@keyframes driveVan {
+  from { transform: translateX(calc(100vw + 130px)); }
+  to { transform: translateX(-150px); }
+}
+
+@keyframes wheelSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes roadBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.6px); }
+}
+
+@keyframes floatAmbient {
+  from { transform: translateX(0) translateY(0); }
+  to { transform: translateX(40px) translateY(-16px); }
+}
+
+/* =========================================================
+   반응형 & 모션 축소 접근성
+   ========================================================= */
 @media (max-width: 920px) {
   .search-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -985,6 +1645,52 @@ code {
 }
 
 @media (max-width: 560px) {
+  .scenic-hero {
+    height: 252px;
+  }
+
+  .celestial {
+    top: 18px;
+    right: 18px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .moon-orb {
+    box-shadow: -10px 6px 0 0 #fef08a;
+  }
+
+  .hero-copy-wrap {
+    padding-top: 20px;
+  }
+
+  .hero-sub {
+    font-size: 0.82rem;
+    max-width: 280px;
+  }
+
+  .trees-left {
+    transform: scale(0.75);
+    transform-origin: bottom left;
+    bottom: 98px;
+  }
+
+  .cliff-right {
+    transform: scale(0.78);
+    transform-origin: bottom right;
+    bottom: 102px;
+  }
+
+  .bus-svg {
+    width: 106px;
+    height: 40px;
+  }
+
+  .van-svg {
+    width: 72px;
+    height: 30px;
+  }
+
   .search-grid {
     grid-template-columns: 1fr;
   }
@@ -1004,10 +1710,37 @@ code {
 
   .winner-thumb {
     width: 100%;
-    height: 160px;
+    height: 165px;
   }
 
   .memo-form {
     flex-direction: column;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plane-track,
+  .cloud,
+  .bird,
+  .sun-orb,
+  .star,
+  .lighthouse-beam,
+  .wave-track,
+  .boat-track,
+  .boat-svg,
+  .bus-drive,
+  .bus-svg,
+  .van-drive,
+  .van-svg,
+  .wheel,
+  .ambient-cloud {
+    animation: none !important;
+  }
+
+  .bus-drive { transform: translateX(18vw); }
+  .van-drive { transform: translateX(62vw); }
+  .boat-track { transform: translateX(46vw); }
+  .cloud-1 { transform: translateX(28vw); }
+  .cloud-2 { transform: translateX(64vw); }
+  .plane-track { transform: translateX(52vw); }
 }
