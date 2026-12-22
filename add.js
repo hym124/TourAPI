@@ -1,4 +1,13 @@
+/* =========================================================
+   한국관광공사 국문 관광정보 서비스 (TourAPI - KorService2)
+   Vanilla JavaScript + LocalStorage (외부 라이브러리/DB 미사용)
+   ========================================================= */
 
+/**
+ * [배포 전 필수 설정]
+ * 공공데이터포털(data.go.kr) 마이페이지의 "일반 인증키(Decoding)"를 아래에 입력하세요.
+ * (공개 저장소에 올라간 키는 노출되므로 해커톤 종료 후 재발급을 권장합니다.)
+ */
 const DEFAULT_SERVICE_KEY = "2d42cc4f1126629132cf0068bbea8557d27e45d8cc9e5256255308d5f3555a63";
 
 const API_BASE_URL = "https://apis.data.go.kr/B551011/KorService2";
@@ -11,7 +20,7 @@ const STORAGE_KEYS = {
 const CONTENT_TYPE_LABELS = {
   "12": "관광지",
   "14": "문화시설",
-  "15": "축제/행사",
+  "15": "축제/공연/행사",
   "25": "여행코스",
   "28": "레포츠",
   "32": "숙박",
@@ -194,13 +203,41 @@ function normalizeTourItem(raw) {
 
 function buildKakaoMapUrl(item) {
   if (!item.mapy || !item.mapx) return "";
-  return `https://map.kakao.com/link/to/${encodeURIComponent(item.title)},${item.mapy},${item.mapx}`;
+  const safeTitle = item.title.replace(/,/g, " ");
+  return `https://map.kakao.com/link/to/${encodeURIComponent(safeTitle)},${item.mapy},${item.mapx}`;
 }
 
 function buildNaverMapUrl(item) {
   return `https://map.naver.com/p/search/${encodeURIComponent(item.title)}`;
 }
-const url = `${API_BASE_URL}/${endpoint}?${params.toString()}`;
+
+async function requestTourApi(endpoint, extraParams = {}) {
+  let key = (state.serviceKey || "").replace(/\s+/g, "");
+  if (!key) {
+    els.apiKeyPanel.hidden = false;
+    throw new Error(
+      "TourAPI 인증키가 설정되지 않았습니다. 상단 'API 키 설정'에 Decoding 키를 입력하거나 app.js의 DEFAULT_SERVICE_KEY를 채워주세요."
+    );
+  }
+
+  // Encoding 키(%2B 등)를 넣은 경우 URLSearchParams 이중 인코딩 방지
+  if (/%[0-9A-Fa-f]{2}/.test(key)) {
+    try {
+      key = decodeURIComponent(key);
+    } catch {
+      // 디코딩 불가 시 원본 유지
+    }
+  }
+
+  const params = new URLSearchParams({
+    serviceKey: key,
+    MobileOS: "ETC",
+    MobileApp: "TourRouletteApp",
+    _type: "json",
+    ...extraParams,
+  });
+
+  const url = `${API_BASE_URL}/${endpoint}?${params.toString()}`;
   const response = await fetch(url);
   const text = await response.text();
 
@@ -212,26 +249,25 @@ const url = `${API_BASE_URL}/${endpoint}?${params.toString()}`;
       xmlDoc.querySelector("returnAuthMsg")?.textContent ||
       xmlDoc.querySelector("errMsg")?.textContent ||
       `API 인증 또는 요청 파라미터 오류 (HTTP ${response.status})`;
+    console.error("[TourAPI XML 오류]", {
+      endpoint,
+      status: response.status,
+      url: url.replace(encodeURIComponent(key), "***"),
+      authMsg,
+    });
+    els.apiKeyPanel.hidden = false;
     throw new Error(
-      `TourAPI 오류: ${authMsg} (Encoding 키 대신 일반 인증키(Decoding)를 사용했는지 확인하세요.)`
+      `TourAPI 오류: ${authMsg} (일반 인증키가 정확한지 확인하세요.)`
     );
   }
 
   if (!response.ok) {
+    console.error("[TourAPI HTTP 오류]", {
+      endpoint,
+      status: response.status,
+      body: text.slice(0, 300),
+    });
     throw new Error(`API 서버 오류 (HTTP ${response.status})`);
-  }
-
-  // 공공데이터포털은 인증키 오류 시 _type=json이어도 XML로 오류를 반환하는 경우가 있음
-  if (text.trim().startsWith("<")) {
-    const parser = new DOMParser();
-    const xmlDoc = parser.parseFromString(text, "application/xml");
-    const authMsg =
-      xmlDoc.querySelector("returnAuthMsg")?.textContent ||
-      xmlDoc.querySelector("errMsg")?.textContent ||
-      "API 인증 또는 요청 파라미터 오류";
-    throw new Error(
-      `TourAPI 오류: ${authMsg} (Encoding 키 대신 일반 인증키(Decoding)를 사용했는지 확인하세요.)`
-    );
   }
 
   let json;
@@ -241,7 +277,7 @@ const url = `${API_BASE_URL}/${endpoint}?${params.toString()}`;
     throw new Error("TourAPI 응답을 JSON으로 파싱할 수 없습니다.");
   }
 
-  const header = json?.response?.header;
+  const header = json?.response?.header || json;
   if (header && header.resultCode && header.resultCode !== "0000") {
     throw new Error(`TourAPI 오류 [${header.resultCode}]: ${header.resultMsg || "요청 실패"}`);
   }
@@ -382,6 +418,7 @@ function saveMemoForPlace(item, memoText) {
   syncWinnerAndModalUI();
   return true;
 }
+
 /* =========================================================
    랜덤 룰렛 추천 로직
    ========================================================= */
@@ -457,11 +494,12 @@ function renderRouletteWinner(item) {
     return;
   }
 
-  els.winnerImg.src = item.firstimage || FALLBACK_IMAGE;
-  els.winnerImg.alt = item.title;
   els.winnerImg.onerror = () => {
+    els.winnerImg.onerror = null;
     els.winnerImg.src = FALLBACK_IMAGE;
   };
+  els.winnerImg.src = item.firstimage || FALLBACK_IMAGE;
+  els.winnerImg.alt = item.title;
   els.winnerTitle.textContent = item.title;
   els.winnerAddr.textContent = item.addr1;
 
@@ -504,11 +542,12 @@ async function openDetailModal(item) {
   document.body.style.overflow = "hidden";
 
   els.modalTitle.textContent = item.title;
-  els.modalImg.src = item.firstimage || FALLBACK_IMAGE;
-  els.modalImg.alt = item.title;
   els.modalImg.onerror = () => {
+    els.modalImg.onerror = null;
     els.modalImg.src = FALLBACK_IMAGE;
   };
+  els.modalImg.src = item.firstimage || FALLBACK_IMAGE;
+  els.modalImg.alt = item.title;
 
   els.modalAddr.textContent = [item.addr1, item.addr2].filter(Boolean).join(" ") || "-";
   els.modalTel.textContent = item.tel || "제공된 연락처 없음";
@@ -617,12 +656,13 @@ function createPlaceCard(item) {
 
   const img = document.createElement("img");
   img.className = "card-img";
+  img.onerror = () => {
+    img.onerror = null;
+    img.src = FALLBACK_IMAGE;
+  };
   img.src = item.firstimage || FALLBACK_IMAGE;
   img.alt = item.title;
   img.loading = "lazy";
-  img.onerror = () => {
-    img.src = FALLBACK_IMAGE;
-  };
   media.appendChild(img);
 
   const badgeGroup = document.createElement("div");
@@ -938,8 +978,8 @@ function bindEvents() {
 
   els.modalMemoSaveBtn.addEventListener("click", () => {
     if (!state.activeModalItem) return;
-    saveMemoForPlace(state.activeModalItem, els.modalMemoInput.value);
-    els.modalMemoStatus.textContent = "저장되었습니다!";
+    const saved = saveMemoForPlace(state.activeModalItem, els.modalMemoInput.value);
+    els.modalMemoStatus.textContent = saved ? "저장되었습니다!" : "메모 내용을 입력해 주세요.";
     setTimeout(() => {
       els.modalMemoStatus.textContent = "";
     }, 2000);
