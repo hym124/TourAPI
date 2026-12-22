@@ -1,1 +1,342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>어디갈까? — TourAPI 랜덤 룰렛 & 방문 기록장</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">🇰🇷</span>
+        <div>
+          <h1 class="brand-title">어디갈까? 국내여행 룰렛</h1>
+          <p class="brand-subtitle">한국관광공사 TourAPI 기반 탐색 · 랜덤 추천 · 방문 완료 기록</p>
+        </div>
+      </div>
 
+      <div class="header-actions">
+        <button type="button" id="api-key-toggle-btn" class="btn btn-ghost" title="API 인증키 설정">
+          API 키 설정
+        </button>
+        <button type="button" id="theme-toggle-btn" class="btn btn-ghost" aria-label="다크모드 전환">
+          🌙 다크모드
+        </button>
+      </div>
+    </div>
+
+    <!-- API 인증키 안내 및 임시 입력 패널 (app.js에 키 미입력 시 표시) -->
+    <section id="api-key-panel" class="api-key-panel" hidden>
+      <div class="container api-key-inner">
+        <div class="api-key-text">
+          <strong>TourAPI 일반 인증키(Decoding) 설정</strong>
+          <p>
+            배포 전 <code>app.js</code> 상단의 <code>DEFAULT_SERVICE_KEY</code>에 본인 키를 입력하거나,
+            아래 입력창에 테스트용 Decoding 키를 저장해 바로 실행할 수 있습니다.
+          </p>
+        </div>
+        <form id="api-key-form" class="api-key-form">
+          <input
+            type="text"
+            id="api-key-input"
+            class="input"
+            placeholder="공공데이터포털 일반 인증키(Decoding) 입력"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary">저장 후 조회</button>
+          <button type="button" id="api-key-clear-btn" class="btn btn-outline">초기화</button>
+        </form>
+      </div>
+    </section>
+  </header>
+
+  <main class="container main-content">
+    <!-- 검색 & 필터 영역 -->
+    <section class="panel search-panel" aria-label="관광지 검색 및 필터">
+      <form id="search-form" class="search-grid">
+        <div class="field">
+          <label for="area-select">지역 (시/도)</label>
+          <select id="area-select" class="input">
+            <option value="">전국 전체</option>
+            <option value="1">서울</option>
+            <option value="2">인천</option>
+            <option value="3">대전</option>
+            <option value="4">대구</option>
+            <option value="5">광주</option>
+            <option value="6">부산</option>
+            <option value="7">울산</option>
+            <option value="8">세종특별자치시</option>
+            <option value="31">경기도</option>
+            <option value="32">강원특별자치도</option>
+            <option value="33">충청북도</option>
+            <option value="34">충청남도</option>
+            <option value="35">경상북도</option>
+            <option value="36">경상남도</option>
+            <option value="37">전북특별자치도</option>
+            <option value="38">전라남도</option>
+            <option value="39">제주도</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="type-select">관광지 유형</label>
+          <select id="type-select" class="input">
+            <option value="">전체 유형</option>
+            <option value="12">관광지</option>
+            <option value="14">문화시설</option>
+            <option value="15">축제/공연/행사</option>
+            <option value="25">여행코스</option>
+            <option value="28">레포츠</option>
+            <option value="32">숙박</option>
+            <option value="38">쇼핑</option>
+            <option value="39">음식점</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="arrange-select">정렬 기준</label>
+          <select id="arrange-select" class="input">
+            <option value="O">이미지 우선 (제목순)</option>
+            <option value="Q">이미지 우선 (수정일순)</option>
+            <option value="A">전체 (제목순)</option>
+          </select>
+        </div>
+
+        <div class="field field-keyword">
+          <label for="keyword-input">키워드 검색</label>
+          <input
+            type="search"
+            id="keyword-input"
+            class="input"
+            placeholder="예: 해운대, 경복궁, 한옥마을, 카페..."
+          />
+        </div>
+
+        <div class="field field-submit">
+          <button type="submit" id="search-btn" class="btn btn-primary btn-full">
+            🔍 검색하기
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 상단 대시보드: 랜덤 룰렛 추천 + 방문 완료 진행률 -->
+    <section class="feature-grid" aria-label="핵심 자율 기능">
+      <!-- 1. 랜덤 룰렛 추천 카드 -->
+      <article class="panel roulette-panel">
+        <div class="panel-header">
+          <div>
+            <h2>🎰 오늘 어디 가지? 랜덤 룰렛</h2>
+            <p class="panel-desc">고민될 때 버튼 한 번으로 다음 여행지를 뽑아보세요.</p>
+          </div>
+          <span id="roulette-pool-count" class="pill">후보 0곳</span>
+        </div>
+
+        <div class="roulette-controls">
+          <div class="radio-group" role="radiogroup" aria-label="룰렛 후보 대상">
+            <label class="chip-option">
+              <input type="radio" name="roulette-mode" value="search" checked />
+              <span>현재 검색 결과</span>
+            </label>
+            <label class="chip-option">
+              <input type="radio" name="roulette-mode" value="saved" />
+              <span>내 여행 기록장</span>
+            </label>
+          </div>
+
+          <label class="checkbox-option">
+            <input type="checkbox" id="exclude-visited-checkbox" checked />
+            <span>방문 완료 장소 제외</span>
+          </label>
+        </div>
+
+        <div class="roulette-stage">
+          <div id="roulette-display" class="roulette-slot" aria-live="polite">
+            버튼을 눌러 여행지를 추첨해 보세요!
+          </div>
+          <button type="button" id="spin-roulette-btn" class="btn btn-accent">
+            🎲 룰렛 돌리기
+          </button>
+        </div>
+
+        <!-- 룰렛 당첨 결과 카드 -->
+        <div id="roulette-result" class="roulette-winner" hidden>
+          <img id="winner-img" class="winner-thumb" src="" alt="" />
+          <div class="winner-body">
+            <span class="winner-badge">🎉 오늘의 추천 여행지</span>
+            <h3 id="winner-title" class="winner-title"></h3>
+            <p id="winner-addr" class="winner-addr"></p>
+            <div class="winner-actions">
+              <button type="button" id="winner-detail-btn" class="btn btn-sm btn-primary">상세 보기</button>
+              <button type="button" id="winner-save-btn" class="btn btn-sm btn-outline">가볼 곳 담기</button>
+              <button type="button" id="winner-visit-btn" class="btn btn-sm btn-success">방문 완료 체크</button>
+              <a id="winner-map-link" class="btn btn-sm btn-outline" href="#" target="_blank" rel="noopener noreferrer">
+                카카오맵 길찾기
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. 방문 완료 달성률 요약 카드 -->
+      <aside class="panel progress-panel" aria-label="내 여행 방문 현황">
+        <div class="panel-header">
+          <div>
+            <h2>✅ 나의 방문 달성률</h2>
+            <p class="panel-desc">브라우저에 자동 저장됩니다 (No DB).</p>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-label">저장한 장소</span>
+            <strong id="stat-total" class="stat-value">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">가볼 곳</span>
+            <strong id="stat-unvisited" class="stat-value">0</strong>
+          </div>
+          <div class="stat-box stat-box-accent">
+            <span class="stat-label">방문 완료</span>
+            <strong id="stat-visited" class="stat-value">0</strong>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span>여행 정복 진행도</span>
+            <strong id="stat-percent">0%</strong>
+          </div>
+          <progress id="visit-progress-bar" class="progress-bar" value="0" max="100"></progress>
+        </div>
+
+        <div class="progress-footer">
+          <button type="button" id="go-saved-tab-btn" class="btn btn-outline btn-sm">
+            내 여행장 보기
+          </button>
+          <button type="button" id="clear-saved-btn" class="btn btn-ghost btn-sm danger-text">
+            기록 전체 초기화
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 탭 네비게이션 -->
+    <section class="toolbar" aria-label="목록 보기 전환">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="search">
+          검색 결과 <span id="tab-count-search" class="tab-count">0</span>
+        </button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="saved-all">
+          내 여행장 <span id="tab-count-saved" class="tab-count">0</span>
+        </button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="saved-unvisited">
+          가볼 곳 <span id="tab-count-unvisited" class="tab-count">0</span>
+        </button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="saved-visited">
+          방문 완료 <span id="tab-count-visited" class="tab-count">0</span>
+        </button>
+      </div>
+      <p id="result-meta" class="result-meta" aria-live="polite"></p>
+    </section>
+
+    <!-- 상태 메시지 (에러 / 로딩 / 빈 결과) -->
+    <div id="status-banner" class="status-banner" role="alert" hidden></div>
+
+    <div id="loading-indicator" class="loading-box" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <p>TourAPI에서 관광 정보를 불러오는 중입니다...</p>
+    </div>
+
+    <!-- 관광지 카드 그리드 -->
+    <section id="card-grid" class="card-grid" aria-label="관광지 목록"></section>
+
+    <!-- 빈 상태 표시 -->
+    <section id="empty-state" class="empty-state" hidden>
+      <p id="empty-state-message" class="empty-title">표시할 관광지가 없습니다.</p>
+      <p id="empty-state-sub" class="empty-sub">다른 지역이나 키워드로 검색해 보세요.</p>
+    </section>
+
+    <!-- 페이지네이션 (검색 결과 탭 전용) -->
+    <nav id="pagination" class="pagination" aria-label="페이지 이동" hidden>
+      <button type="button" id="prev-page-btn" class="btn btn-outline">← 이전</button>
+      <span id="page-info" class="page-info">1 / 1 페이지</span>
+      <button type="button" id="next-page-btn" class="btn btn-outline">다음 →</button>
+    </nav>
+  </main>
+
+  <!-- 관광지 상세 정보 모달 -->
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">관광지 상세 정보</h2>
+        <button type="button" id="modal-close-btn" class="btn btn-ghost modal-close" aria-label="모달 닫기">
+          ✕
+        </button>
+      </div>
+      <div class="modal-body">
+        <img id="modal-img" class="modal-hero" src="" alt="" />
+
+        <div class="modal-status-bar">
+          <button type="button" id="modal-save-btn" class="btn btn-outline btn-sm">가볼 곳 담기</button>
+          <button type="button" id="modal-visit-btn" class="btn btn-success btn-sm">방문 완료 체크</button>
+          <a id="modal-kakao-link" class="btn btn-outline btn-sm" href="#" target="_blank" rel="noopener noreferrer">
+            카카오맵 길찾기
+          </a>
+          <a id="modal-naver-link" class="btn btn-outline btn-sm" href="#" target="_blank" rel="noopener noreferrer">
+            네이버지도 검색
+          </a>
+        </div>
+
+        <dl class="detail-meta">
+          <div>
+            <dt>주소</dt>
+            <dd id="modal-addr">-</dd>
+          </div>
+          <div>
+            <dt>연락처</dt>
+            <dd id="modal-tel">-</dd>
+          </div>
+          <div>
+            <dt>방문 기록</dt>
+            <dd id="modal-visited-at">미방문</dd>
+          </div>
+        </dl>
+
+        <div class="modal-section">
+          <h3>소개</h3>
+          <p id="modal-overview" class="modal-overview">상세 설명을 불러오는 중...</p>
+        </div>
+
+        <div class="modal-section">
+          <label for="modal-memo-input" class="memo-label">
+            <h3>나의 한 줄 메모</h3>
+            <span id="modal-memo-status" class="memo-status"></span>
+          </label>
+          <div class="memo-form">
+            <input
+              type="text"
+              id="modal-memo-input"
+              class="input"
+              maxlength="120"
+              placeholder="방문 소감이나 챙겨갈 팁을 기록하세요 (저장 시 내 여행장에 자동 등록)"
+            />
+            <button type="button" id="modal-memo-save-btn" class="btn btn-primary btn-sm">메모 저장</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>데이터 출처: 공공데이터포털 한국관광공사 국문 관광정보 서비스 (TourAPI)</p>
+      <p>HTML5 · CSS3 · Vanilla JavaScript · LocalStorage</p>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
